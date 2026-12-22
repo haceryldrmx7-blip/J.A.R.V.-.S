@@ -1,4 +1,3 @@
-// Google Cloud Console'dan aldığın OAuth "Web application" Client ID'yi buraya yapıştır.
 window.JARVIS_CONFIG = {
-  CLIENT_ID: "BURAYA_CLIENT_ID.apps.googleusercontent.com"
+  CLIENT_ID: "358790945540-56j1uhc9o54l47su5qdistooqdl38n3i.apps.googleusercontent.com"
 };
