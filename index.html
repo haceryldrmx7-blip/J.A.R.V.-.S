@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARS JARVIS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid-bg"></div><div class="scan"></div>
+<aside id="side">
+  <div class="brand">MARS<span>JARVIS</span></div>
+  <nav>
+    <button data-go="home" class="on"><i>◎</i>Ana Sayfa</button>
+    <button data-go="memory"><i>◈</i>Hafıza</button>
+    <button data-go="tasks"><i>☑</i>Görevler</button>
+    <button data-go="voice"><i>◉</i>Ses Konsolu</button>
+    <button data-go="settings"><i>⚙</i>Ayarlar</button>
+  </nav>
+</aside>
+<main>
+  <header class="glass">
+    <div><span id="dot" class="dot"></span><b id="state">BEKLEMEDE</b></div>
+    <div id="sync">Drive: bağlı değil</div>
+    <button id="login">Google ile bağlan</button>
+  </header>
+
+  <section id="home" class="on">
+    <div class="hud">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <button id="core" title="Dinlemeyi aç/kapat">J</button>
+    </div>
+    <h1 id="hello">Sistem hazır.</h1>
+    <p id="clock"></p>
+    <div class="stats">
+      <div class="glass"><b id="nNotes">0</b>Not</div>
+      <div class="glass"><b id="nTasks">0</b>Açık görev</div>
+      <div class="glass"><b id="nHigh">0</b>Yüksek öncelik</div>
+    </div>
+  </section>
+
+  <section id="memory">
+    <h2>Hafıza · Notlar</h2>
+    <form id="noteForm" class="glass col">
+      <input id="noteTitle" placeholder="Başlık" required>
+      <textarea id="noteBody" rows="3" placeholder="İçerik"></textarea>
+      <div class="row"><button>Kaydet</button><button type="button" id="noteCancel">Temizle</button></div>
+    </form>
+    <input id="noteSearch" type="search" placeholder="Notlarda ara…">
+    <ul id="noteList"></ul>
+    <h2>Araştırmalar</h2>
+    <ul id="researchList"></ul>
+  </section>
+
+  <section id="tasks">
+    <h2>Görevler</h2>
+    <form id="taskForm" class="glass row">
+      <input id="taskTitle" placeholder="Yeni görev" required>
+      <select id="taskPri"><option value="high">Yüksek</option><option value="medium" selected>Orta</option><option value="low">Düşük</option></select>
+      <button>Ekle</button>
+    </form>
+    <ul id="taskList"></ul>
+  </section>
+
+  <section id="voice">
+    <h2>Ses Konsolu</h2>
+    <div class="glass col">
+      <div class="row wrap">
+        <button id="listen">Dinlemeyi başlat</button>
+        <button id="ptt">Bas-konuş (Boşluk)</button>
+        <button id="mute">Sesi kapat</button>
+      </div>
+      <p id="heard">“Jarvis, not al blockchain fikri” demeyi dene.</p>
+      <form id="cmdForm" class="row"><input id="cmd" placeholder="Ya da komutu yaz: görev ekle rapor"><button>Gönder</button></form>
+    </div>
+    <h2>Komut geçmişi</h2>
+    <ul id="history"></ul>
+  </section>
+
+  <section id="settings">
+    <h2>Ayarlar</h2>
+    <div class="glass col">
+      <label>Sana nasıl hitap edeyim?<input id="sName" placeholder="Adın veya 'patron'"></label>
+      <label>Konuşma dili<select id="sLang"><option value="tr-TR">Türkçe</option><option value="en-US">English</option></select></label>
+      <label>Ses<select id="sVoice"></select></label>
+      <label>Konuşma hızı<input id="sRate" type="range" min="0.7" max="1.4" step="0.1"></label>
+      <div class="row wrap"><button id="reload">Drive'dan yeniden yükle</button><button id="logout">Çıkış yap</button></div>
+    </div>
+    <div class="glass"><b>Komutlar</b><ul class="help">
+      <li>not al … · notları göster · not ara … · not düzenle … · not sil …</li>
+      <li>görev ekle … (acil / düşük öncelikli) · görevleri göster · görev tamamla … · görev sil …</li>
+      <li>öncelik yüksek … · araştırma kaydet … · saat kaç · bugün tarih ne · sus</li>
+    </ul></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="memory.js"></script>
+<script src="commands.js"></script>
+<script src="voice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
