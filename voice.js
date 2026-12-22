@@ -60,8 +60,14 @@ const Voice = (() => {
     speechSynthesis.speak(u);
   }
 
+  // Sesli yanıtların kilidini ilk dokunuşta aç (iOS)
+  addEventListener("click", () => window.speechSynthesis?.speak(new SpeechSynthesisUtterance(" ")), { once: true, capture: true });
+
   return { opt, hooks, speak,
-    toggle() { continuous = !continuous; if (continuous) start(); else { awakeUntil = 0; rec?.abort(); } state(); },
+    toggle() { continuous = !continuous;
+      // iPad: ilk ses bir dokunuşun içinde çalınmalı
+      if (continuous && !opt.muted && window.speechSynthesis) { const u = new SpeechSynthesisUtterance("Dinlemeye başladım."); u.lang = opt.lang; speechSynthesis.speak(u); }
+      if (continuous) start(); else { awakeUntil = 0; rec?.abort(); } state(); },
     pttDown() { if (ptt) return; speechSynthesis?.cancel(); speaking = false; ptt = true; start(); state(); },
     pttUp() { if (!ptt) return; ptt = false; pttUntil = Date.now() + 2500; state();
       setTimeout(() => { if (!continuous && !ptt) rec?.stop(); }, 700); },
