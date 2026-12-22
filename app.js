@@ -106,7 +106,14 @@ Voice.hooks.state = s => {
 };
 
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
-$("core").onclick = $("listen").onclick = () => Voice.toggle();
+$("listen").onclick = () => Voice.toggle();
+// J: basılı tut ve konuş
+const core = $("core");
+core.title = "Basılı tut ve konuş";
+Object.assign(core.style, { userSelect: "none", webkitUserSelect: "none", webkitTouchCallout: "none", touchAction: "none" });
+core.oncontextmenu = e => e.preventDefault();
+core.onpointerdown = e => { core.setPointerCapture(e.pointerId); Voice.pttDown(); };
+core.onpointerup = core.onpointercancel = () => Voice.pttUp();
 $("mute").onclick = () => { const m = Voice.mute(); $("mute").textContent = m ? "Sesi aç" : "Sesi kapat"; $("mute").classList.toggle("on", m); };
 $("ptt").onpointerdown = e => { e.target.setPointerCapture(e.pointerId); Voice.pttDown(); };
 $("ptt").onpointerup = $("ptt").onpointercancel = () => Voice.pttUp();
